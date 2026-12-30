@@ -1,0 +1,211 @@
+/*
+ * A single workspace plane. Proximity groups controls; rules separate regions
+ * or dense rows. Raised surfaces are reserved for transient UI and inputs.
+ */
+.shell {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --workspace-plane: var(--background);
+  --workspace-rule: var(--border);
+  --workspace-nav: var(--sidebar);
+  --workspace-wash: var(--tint);
+  --workspace-hover: var(--input-bg);
+  background:var(--workspace-plane);
+}
+.shell > .sidebar {
+  background:var(--workspace-nav); border-color:var(--workspace-rule);
+}
+.shell :is(.sidebar .nav.active,.theme-switch,.launch-search) {
+  border-color:transparent; box-shadow:none;
+}
+.workspace {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100dvh;
+  padding-top: var(--space-8);
+  padding-bottom: 0;
+  background: var(--workspace-backdrop);
+}
+.workspace-scroll {
+  flex: 1 1 0%;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-block-end: var(--space-8);
+}
+.workspace-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.page-actions { display: flex; justify-content: flex-end; margin-bottom: var(--space-4); }
+.page-actions:empty { display: none; }
+@media (max-height: 460px) {
+  .workspace[data-page] { padding-top: var(--space-2); }
+}
+/* Same supplied halftone on each built-in workspace. */
+@media (min-width: 800px) and (forced-colors: none) {
+  .shell:not(.dark) > .workspace::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block-start: -10px;
+    inset-inline-end: 0;
+    inline-size: min(70%, 1160px);
+    max-block-size: 100%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    background: url("./assets/daylight-halftone.webp") no-repeat right top / contain;
+    /* Soften the supplied pearl-white image without changing the blue hairpin, applied only in the UI. */
+    filter: brightness(.72) saturate(.76);
+    opacity: .66;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  }
+}
+@media (min-width: 800px) and (forced-colors: none) {
+  .shell.dark > .workspace::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block-start: -10px;
+    inset-inline-end: 0;
+    inline-size: min(73%, 1220px);
+    max-block-size: 100%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    background: url("./assets/midnight-halftone.webp") no-repeat right top / contain;
+    opacity: .55;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 83%, transparent 100%);
+  }
+}
+@media (min-width: 800px) and (max-width: 960px) and (forced-colors: none) {
+  .shell:is(.dark, :not(.dark)) > .workspace::before { inline-size: 76%; }
+}
+.workspace .heading { margin-bottom:var(--space-6); }
+.workspace .heading h1 {
+  font-size:clamp(23px,2.4vw,32px); margin-top:0;
+}
+.workspace:is([data-page="accounts"],[data-page="windows"],[data-page="quota"],[data-page="proxies"]) .button:not(.primary):not(.action) {
+  background:transparent; border-color:transparent; box-shadow:none;
+}
+.workspace:is([data-page="accounts"],[data-page="windows"],[data-page="quota"],[data-page="proxies"]) .button:not(.primary):not(.action):hover:not(:disabled) { background:var(--workspace-hover); }
+.workspace :is(.account-studio,.proxy-directory) .filter-pills { gap:var(--space-2); }
+.workspace :is(.account-studio,.proxy-directory) .filter-pill {
+  border:1px solid transparent; border-radius:var(--radius-control-pill); background:transparent;
+  padding:7px var(--space-2); gap:var(--space-2); color:var(--muted); white-space:nowrap; min-height:34px;
+}
+.workspace :is(.account-studio,.proxy-directory) .filter-pill:hover { color:var(--foreground); background:var(--workspace-hover); }
+.workspace :is(.account-studio,.proxy-directory) .filter-pill.active {
+  color:var(--accent-text); border-color:var(--tint-border); background:var(--tint); font-weight:650;
+}
+.workspace :is(.account-studio,.proxy-directory) .filter-pill span {
+  color:inherit; background:none; border:0; padding:0; min-width:0;
+}
+.account-studio .account-toolbar .view-toggle { border:0; padding:0; background:transparent; }
+.account-studio .account-toolbar .select-wrap { background:transparent; border-color:transparent; }
+.account-studio .account-toolbar .search { background:var(--workspace-hover); border-color:transparent; }
+.account-studio .account-command { margin-bottom:0; border-bottom:1px solid var(--workspace-rule); }
+.account-studio .account-command:has(.account-filters) .toolbar { padding-bottom:var(--space-2); }
+.account-studio .attention-controls { padding:var(--space-1) 0; margin:0; }
+.account-studio .attention-controls .select-wrap { border-color:transparent; background:transparent; }
+.workspace[data-page="accounts"] .studio-grid {
+  border:0; box-shadow:none; background:transparent; border-radius:0; min-height:0;
+}
+.workspace[data-page="accounts"] .studio-roster {
+  background:transparent; border-color:var(--workspace-rule);
+  padding-right:var(--space-4);
+}
+.workspace[data-page="accounts"] .studio-roster > header {
+  border:0; padding:var(--space-3) var(--space-2) var(--space-2); height:auto;
+  color:var(--muted);
+}
+.workspace[data-page="accounts"] .studio-row { border-bottom:0; border-inline-start:0; min-height:46px; border-radius:6px; }
+.workspace[data-page="accounts"] .studio-row[data-current="true"],
+.workspace[data-page="accounts"] .studio-select:hover { background:var(--workspace-wash); }
+.workspace[data-page="accounts"] .studio-row .studio-avatar { background:transparent; border-radius:0; }
+.workspace[data-page="accounts"] .studio-row .studio-caret { visibility:hidden; }
+.workspace[data-page="accounts"] .studio-row:is([data-current="true"],:hover,:focus-within) .studio-caret { visibility:visible; }
+.workspace[data-page="accounts"] .studio-select { padding:var(--space-2); gap:var(--space-2); }
+.workspace[data-page="accounts"] .studio-inspector { padding:var(--space-6) 0 var(--space-4) var(--space-8); }
+.workspace[data-page="accounts"] .studio-detail-section { border:0; padding-top:0; margin-top:var(--space-6); }
+.workspace[data-page="accounts"] .studio-detail-section h3 { margin-bottom:var(--space-2); letter-spacing:0; }
+.workspace[data-page="accounts"] .studio-detail-section dl { max-width:480px; }
+.workspace[data-page="accounts"] .studio-actions { margin-bottom:var(--space-6); }
+.workspace[data-page="accounts"] .studio-labels .pill { padding-left:0; background:none; border:0; box-shadow:none; }
+.workspace[data-page="accounts"] :is(.welcome,.account-list,.batch-strip,.empty) { background:transparent; box-shadow:none; border-color:transparent; }
+.workspace[data-page="accounts"] :is(.account-list-header,.account-row) { padding-left:var(--space-2); }
+.workspace[data-page="accounts"] .account-list-header { background:transparent; }
+.page-overview:is(.win-overview,.quota-overview,.pool-overview) {
+  color:var(--foreground); padding:0 0 var(--space-4);
+  border:0; border-radius:0; background:none; box-shadow:none;
+  border-bottom:1px solid var(--workspace-rule); margin-bottom:var(--space-6);
+}
+.page-overview .overview-intro h2 { font-size:16px; }
+.page-overview .overview-intro p { color:var(--muted); margin-top:var(--space-1); }
+.page-overview .overview-cells { background:none; border:0; border-radius:0; margin-top:var(--space-3); gap:var(--space-4); }
+.page-overview .overview-cells > :is(div,button) { background:none; padding:var(--space-1) 0; color:var(--foreground); box-shadow:none; }
+.page-overview .overview-cells > button { padding:var(--space-1) var(--space-2); border-radius: var(--radius-control); }
+.page-overview .overview-cells > button.chosen, .page-overview .overview-cells > button:hover:not(:disabled) { background:var(--workspace-wash); }
+.page-overview .overview-cells > :is(div,button) :is(span,small) { color:var(--muted); }
+.page-overview .overview-cells .overview-warn { color:var(--warn); }
+.page-overview.pool-overview .overview-cells > button strong { color:var(--foreground); }
+.workspace[data-page="windows"] :is(.win-manager,.win-mode-panel,.win-layout-studio,.win-bulk),
+.workspace[data-page="quota"] .quota-workspace > section,
+.workspace[data-page="proxies"] :is(.clash-panel,.proxy-list,.proxy-directory .proxy-controls-stack) {
+  background:transparent; border:0; border-radius:0; box-shadow:none;
+}
+.workspace[data-page="windows"] :is(.win-heading,.win-tools,.win-layout-preview,.win-bulk,.win-mode-panel),
+.workspace[data-page="quota"] .quota-workspace > section,
+.workspace[data-page="proxies"] :is(.clash-panel,.proxy-directory .proxy-controls-stack) {
+  padding-inline:0;
+}
+.workspace[data-page="windows"] .win-heading { padding-top:0; }
+.workspace[data-page="windows"] .win-bulk { border-block:1px solid var(--workspace-rule); }
+.workspace[data-page="windows"] .win-mode-panel { border-top:1px solid var(--workspace-rule); padding-top:var(--space-6); }
+.workspace[data-page="windows"] .win-layout { border-color:transparent; padding-left:0; }
+.workspace[data-page="windows"] .win-tools .primary { margin-left:0; }
+.workspace[data-page="windows"] .win-row[data-chosen="true"] { background:var(--workspace-wash); }
+.workspace[data-page="quota"] .quota-workspace { gap:var(--space-8); }
+.workspace[data-page="quota"] .quota-ranking .rank-entry { border-color:transparent; background:transparent; box-shadow:none; }
+.workspace[data-page="quota"] .quota-ranking .rank-entry[aria-pressed="true"] { background:var(--workspace-wash); }
+.workspace[data-page="quota"] .quota-trend { border-inline-start:1px solid var(--workspace-rule); padding-inline-start:var(--space-6); }
+.workspace[data-page="proxies"] .clash-panel { border-bottom:1px solid var(--workspace-rule); padding-top:0; }
+.workspace[data-page="proxies"] .proxy-directory .proxy-controls-stack { padding-block:0 var(--space-2); border-bottom:1px solid var(--workspace-rule); }
+.workspace[data-page="proxies"] .proxy-row { background:transparent; }
+.workspace[data-page="proxies"] .proxy-row:hover { background:var(--workspace-hover); }
+.workspace[data-page="proxies"] .proxy-row:first-child { border-top:0; }
+@media(max-width:1209px) {
+  .workspace[data-page="quota"] .quota-trend {
+    border-inline-start:0; padding-inline-start:0; border-top:1px solid var(--workspace-rule); padding-top:var(--space-6);
+  }
+}
+@media(max-width:875px) {
+  .workspace { padding-top:var(--space-6); }
+  .workspace[data-page="accounts"] .studio-roster { padding-right:0; }
+  .workspace[data-page="accounts"] .studio-inspector { padding:var(--space-4) 0; }
+}
+
+/* The account view library uses one line per view, not nested cards. */
+.saved-views-entry { margin-inline-start: auto; white-space: nowrap; }
+.saved-views-list { list-style: none; margin: 0; padding: 0; }
+.saved-views-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+  gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.saved-view-apply { display: grid; text-align: start; min-width: 0; justify-items: start; gap: 2px; }
+.saved-view-apply strong, .saved-view-apply small, .saved-views-form .hint { overflow-wrap: anywhere; }
+.saved-views-form { display: grid; gap: 8px; margin-top: 16px; }
+.saved-views-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.saved-views-body p[role="status"]:empty { margin: 0; }
+
+/* Leave the right-hand illustration clear of first-run instructions. */
+@media (min-width: 800px) {
+  .account-studio-empty .empty {
+    width: min(50%, 400px);
+    justify-items: start;
+    text-align: start;
+    padding-inline: var(--space-3);
+  }
+}

@@ -1,0 +1,174 @@
+/* Keep navigation and chrome still; only small regions move on entry. */
+:root {
+  --motion-quick: 120ms;
+  --motion-page: 170ms;
+  --motion-ease: cubic-bezier(.2, .75, .25, 1);
+  --green: #17604e;
+  --green-tint: #e8f4ef;
+  --green-border: #bcded1;
+  --warn: #80521a;
+  --warn-tint: #faf1df;
+  --warn-border: #e8d5b2;
+  --danger: #a42b42;
+  --danger-tint: #fbeef1;
+  --danger-border: #edc8d1;
+}
+:root.dark, .shell.dark {
+  --green: #a1dfcb;
+  --green-tint: #253a35;
+  --green-border: #426a5c;
+  --warn: #f2cf92;
+  --warn-tint: #3b3125;
+  --warn-border: #6c5637;
+  --danger: #f7acb9;
+  --danger-tint: #462c36;
+  --danger-border: #79505d;
+}
+@keyframes content-enter {
+  from { opacity: .81; }
+  to { opacity: 1; }
+}
+@keyframes signal-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.detail-enter, .settings-subpage:not([hidden]) {
+  animation: content-enter var(--motion-quick) var(--motion-ease);
+}
+.page-content, .settings-subpage { min-width: 0; }
+.shell .sidebar .nav {
+  /* The selected marker must not shift the label or icon. */
+  padding-inline-start: 13px;
+  transition: background-color var(--motion-quick) var(--motion-ease), color var(--motion-quick) var(--motion-ease);
+}
+.shell .sidebar .nav.active { padding-inline-start: 13px; font-weight: 650; }
+.shell .sidebar .nav.active::before { width: 2px; left: 4px; }
+.shell .sidebar .brand-svg { filter: none; }
+.shell .button.primary { box-shadow: none; }
+.shell .button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+:root.dark .shell .button.primary:hover:not(:disabled) { background: var(--primary-hover); }
+/* Give secondary pages the same single-plane structure as the workbench. */
+.workspace[data-page="projects"] .page-content > section.desk-card,
+.workspace[data-page="inbox"] .page-content > .desk-card,
+.workspace[data-page="settings"] .settings-subpage > :is(.settings, .win-mode-panel) {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  border-block-start: 1px solid var(--workspace-rule);
+  padding-inline: 0;
+}
+.workspace[data-page="settings"] .settings-subpage > :is(.settings, .win-mode-panel):first-child {
+  border-block-start: 0;
+}
+.workspace[data-page="settings"] .settings-tabs {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  background: var(--background);
+}
+.workspace :is(.project-tabs) { border-bottom: 1px solid var(--workspace-rule); padding-bottom: 6px; }
+.workspace :is(.project-tabs) .button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  border-radius: var(--radius-control);
+}
+.workspace :is(.project-tabs) .button[aria-pressed="true"],
+.workspace :is(.project-tabs) .button:hover:not(:disabled) {
+  background: var(--workspace-wash);
+  color: var(--accent-text);
+}
+.workspace .skill-card { box-shadow: none; border-color: var(--workspace-rule); }
+.workspace .inbox-row > div { min-width: 0; overflow-wrap: anywhere; }
+.workspace .inbox-row { gap: 10px; }
+
+.runtime-operations {
+  display: grid;
+  gap: 5px;
+  flex: none;
+  margin-bottom: 14px;
+}
+.runtime-operation, .runtime-notice {
+  --feedback-ink: var(--accent-text);
+  --feedback-bg: var(--tint);
+  --feedback-line: var(--tint-border);
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  color: var(--foreground);
+  background: var(--feedback-bg);
+  border: 1px solid var(--feedback-line);
+  border-inline-start: 3px solid var(--feedback-ink);
+  border-radius: 8px;
+  line-height: 1.45;
+  animation: signal-enter var(--motion-page) var(--motion-ease);
+}
+.runtime-operation { min-height: 44px; }
+.runtime-notice[data-tone="error"] {
+  --feedback-ink: var(--danger);
+  --feedback-bg: var(--danger-tint);
+  --feedback-line: var(--danger-border);
+}
+.runtime-notice[data-tone="warning"] {
+  --feedback-ink: var(--warn);
+  --feedback-bg: var(--warn-tint);
+  --feedback-line: var(--warn-border);
+}
+.runtime-notice[data-tone="success"] {
+  --feedback-ink: var(--green);
+  --feedback-bg: var(--green-tint);
+  --feedback-line: var(--green-border);
+}
+.feedback-copy { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.feedback-copy strong { color: var(--feedback-ink); font-size: 13px; }
+.feedback-copy p { font-size: 13px; margin: 2px 0 0; }
+.runtime-operation .feedback-copy p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.feedback-icon { color: var(--feedback-ink); flex: none; }
+.runtime-notice > .icon-button {
+  align-self: flex-start;
+  flex: none;
+  width: 29px;
+  min-height: 29px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--feedback-ink);
+}
+.runtime-notice > .icon-button:hover { background: var(--surface); }
+.feedback-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+.feedback-actions .button { white-space: normal; }
+.runtime-notice.feedback-dock {
+  position: fixed;
+  inset: auto 18px 18px auto;
+  z-index: 30;
+  width: min(420px, calc(100vw - 36px));
+  max-height: min(60vh, 420px);
+  overflow: auto;
+  align-items: flex-start;
+  overscroll-behavior: contain;
+  box-shadow: var(--modal-shadow);
+}
+.shell:has(.feedback-dock) .workspace-scroll { padding-bottom: max(148px, var(--space-8)); }
+.embedded-details .runtime-notice { margin-bottom: 7px; }
+.runtime-meter { display: flex; align-items: center; gap: 8px; color: var(--feedback-ink); font-size: 12px; font-variant-numeric: tabular-nums; flex: none; }
+.runtime-meter progress { appearance: none; accent-color: var(--feedback-ink); width: clamp(44px, 11vw, 136px); height: 7px; }
+.runtime-meter progress::-webkit-progress-bar { background: var(--feedback-line); border-radius: 999px; }
+.runtime-meter progress::-webkit-progress-value { background: var(--feedback-ink); border-radius: 999px; }
+.runtime-operation .runtime-stop { flex: none; color: var(--feedback-ink); background: var(--surface); border-color: var(--feedback-line); }
+.runtime-operation .runtime-stop:hover:not(:disabled) { background: var(--workspace-wash); border-color: var(--feedback-ink); }
+@media (max-width: 680px) {
+  .runtime-operation { gap: 7px; padding-inline: 8px; flex-wrap: wrap; }
+  .runtime-operation .feedback-copy { flex-basis: 105px; }
+  .runtime-meter progress { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-enter, .settings-subpage:not([hidden]),
+  .runtime-operation, .runtime-notice, .spin, dialog[open] { animation: none !important; }
+  .shell .sidebar .nav { transition: none; }
+}

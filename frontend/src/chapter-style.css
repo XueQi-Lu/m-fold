@@ -1,0 +1,164 @@
+/* Shared workspace headings and navigation. */
+.workspace .chapter-heading {
+  flex: none;
+  gap: 0;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+.chapter-banner {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 64px 14px 22px;
+  border-block-end: 1px solid var(--chapter-line);
+  color: var(--foreground);
+}
+.chapter-banner::before {
+  content: "";
+  position: absolute;
+  inset: 6px auto 15px 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 999px;
+}
+.chapter-copy { min-width: 0; }
+.chapter-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--chapter-accent);
+  font: 720 11px/1.4 Georgia, "Segoe UI", serif;
+  letter-spacing: .15em;
+  font-variant-numeric: tabular-nums;
+}
+.chapter-kicker span { color: var(--chapter-paper); background: var(--chapter-accent); padding-inline: 4px; }
+.chapter-kicker i { height: 1px; width: 17px; background: var(--chapter-line); transform: skewX(-32deg); }
+.workspace .chapter-banner h1 {
+  font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", Georgia, serif;
+  font-size: clamp(26px, 2.65vw, 38px);
+  line-height: 1.2;
+  margin-top: 5px;
+  letter-spacing: -.04em;
+}
+.chapter-banner p { max-width: 58ch; }
+.chapter-art {
+  position: absolute;
+  inset: 8px 0 auto auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid var(--tint-border);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.chapter-art .nav-glyph { width: 23px; height: 23px; }
+.chapter-art::after {
+  content: "";
+  position: absolute;
+  inset: auto 5px 5px auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.shell .chapter-rail-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 10px 6px;
+  color: var(--rail-gold);
+}
+.chapter-rail-title::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rail-edge);
+}
+.shell .sidebar nav[aria-label="工作区"] .nav {
+  padding-inline: 11px 8px;
+  gap: 9px;
+}
+.shell .sidebar nav[aria-label="工作区"] .nav.active {
+  background: var(--rail-selection);
+  color: var(--rail-selection-ink);
+  border-radius: var(--radius-control);
+}
+.shell .sidebar nav[aria-label="工作区"] .nav.active::before { left: 1px; background: var(--rail-gold); transform: skewY(-16deg); }
+.shell .sidebar nav[aria-label="工作区"] .nav.active .nav-glyph { color: var(--rail-selection-ink); }
+.shell.dark .sidebar nav[aria-label="工作区"] .nav.active::before { display: none; }
+.shell .sidebar nav[aria-label="工作区"] .nav-label { font-size: 13px; }
+
+.runtime-notice, .runtime-operation {
+  border-radius: 4px 13px 4px 4px;
+}
+.runtime-notice > .feedback-icon, .runtime-operation > .feedback-icon { margin-inline: 2px; }
+.feedback-copy strong { letter-spacing: .025em; }
+.feedback-a11y {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 875px) {
+  .chapter-banner { min-height: 132px; }
+}
+@media (max-width: 680px) {
+  .chapter-banner { padding: 10px 50px 10px 14px; }
+  .chapter-banner::before { inset-block: 16px; }
+  .chapter-art { width: 36px; height: 36px; border-radius: 11px; }
+  .chapter-art .nav-glyph { width: 19px; height: 19px; }
+  .chapter-kicker { letter-spacing: .08em; }
+  .chapter-banner p { font-size: 12px; }
+  .runtime-meter progress {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+@media (forced-colors: active) {
+  .chapter-banner::before { background: Highlight; }
+  .chapter-kicker span { border: 1px solid CanvasText; }
+  .chapter-art { display: none; }
+  .chapter-banner { padding-inline-end: 12px; }
+}
+/* The navigation rail shares its palette across the entire application. */
+.shell > .sidebar {
+  --foreground: var(--rail-face);
+  --muted: var(--rail-muted);
+  --quiet: var(--rail-quiet);
+  --accent: var(--rail-gold);
+  --accent-text: var(--rail-gold);
+  --surface: var(--rail-active);
+  --surface-subtle: var(--rail-input);
+  --tint: var(--rail-active);
+  --border: var(--rail-edge);
+  --border-strong: var(--rail-edge);
+  color: var(--rail-face);
+  background: var(--rail-cloth);
+  border-color: var(--rail-edge);
+}
+.sidebar .brand span { font-family: Georgia, "Segoe UI", serif; font-size: 21px; font-weight: 650; }
+.sidebar .brand small { color: var(--rail-gold); font-size: 11px; font-weight: 500; letter-spacing: .08em; line-height: 1.4; }
+.shell .sidebar .launch-search { color: var(--rail-muted); background: var(--rail-input); }
+.shell .sidebar .launch-search kbd { color: var(--rail-muted); background: var(--rail-cloth); border-color: var(--rail-edge); }
+.shell .sidebar .nav:hover:not(:disabled) { background-color: var(--rail-active); }
+.shell .sidebar .theme-opt.active { color: var(--rail-gold); }
+.shell .sidebar .local { border-color: var(--rail-edge); }
+.runtime-operation, .runtime-notice { border-radius: 3px 10px 3px 3px; }
+.workspace .avatar.muse-avatar {
+  background: var(--tint);
+  border-color: var(--tint-border);
+}
+.workspace .avatar-pin .pin-mark { color: var(--chapter-paper); }

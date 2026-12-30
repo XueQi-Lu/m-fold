@@ -1,0 +1,89 @@
+/* The workbench type system uses local fonts and never fetches them at runtime. */
+@font-face {
+  font-family: "MFold Latin";
+  src: url("./assets/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 750;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00B7, U+2013-2014, U+2212;
+}
+@font-face {
+  font-family: "MFold Chinese";
+  src: url("./assets/noto-sans-sc-ui.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 750;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+FF00-FFEF;
+}
+:root {
+  --type-ui: "MFold Latin", "MFold Chinese", "Microsoft YaHei UI", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --type-leading: 1.55;
+  font-family: var(--type-ui);
+  font-weight: 400;
+}
+.shell { font-size: 13px; line-height: var(--type-leading); }
+.shell .sidebar .brand span {
+  font-family: var(--type-ui);
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.16;
+  letter-spacing: -.055em;
+}
+.shell .sidebar .brand small {
+  font: 500 11px/1.48 var(--type-ui);
+  letter-spacing: .06em;
+}
+.shell .sidebar .nav-label { font-size: 13px; font-weight: 500; }
+.shell .sidebar .nav.active .nav-label { font-weight: 650; }
+.workspace .chapter-banner h1 {
+  font: 660 clamp(25px, 2.15vw, 34px)/1.23 var(--type-ui);
+  letter-spacing: .006em;
+  margin-block: 5px 0;
+}
+.workspace .chapter-banner p {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.58;
+}
+.chapter-kicker {
+  display: inline-flex;
+  gap: 8px;
+  font: 620 11px/1.35 var(--type-ui);
+  letter-spacing: .1em;
+  color: var(--chapter-accent);
+}
+.chapter-kicker span {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+.chapter-kicker .chapter-number {
+  font-size: 12px;
+  letter-spacing: .015em;
+  font-variant-numeric: tabular-nums;
+}
+.chapter-kicker i {
+  width: 14px;
+  transform: none;
+  opacity: .8;
+}
+.workspace :is(h2,h3), .modal-heading h2 { line-height: 1.36; letter-spacing: .005em; }
+.workspace .studio-identity h2 {
+  font-size: clamp(21px, 2vw, 29px);
+  font-weight: 690;
+  letter-spacing: -.035em;
+}
+.workspace :is(.studio-detail-section h3, .studio-roster > header h2) {
+  font-size: 13px;
+  font-weight: 620;
+}
+.workspace :is(.button,.filter-pill), .feedback-copy strong { font-weight: 610; }
+.workspace :is(.overview-cells strong,.studio-row-state b,.quota-label,.quota-value),
+.runtime-meter, .nav-badge {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .workspace .chapter-banner h1 { font-size: 24px; }
+  .workspace .chapter-banner p { font-size: 12px; line-height: 1.55; }
+}

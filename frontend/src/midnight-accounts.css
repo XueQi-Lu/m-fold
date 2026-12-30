@@ -1,0 +1,62 @@
+/* Account-specific translucent controls and rows. */
+.shell.dark > .workspace[data-page="accounts"] .account-toolbar .search {
+  background: rgb(32 42 61 / .76);
+  border-color: var(--border);
+}
+.shell.dark > .workspace[data-page="accounts"] .studio-grid {
+  overflow: visible;
+  gap: 16px;
+  margin-top: 12px;
+}
+.shell.dark > .workspace[data-page="accounts"] .studio-roster {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.shell.dark > .workspace[data-page="accounts"] .studio-row {
+  background: rgb(28 38 58 / .77);
+  border-radius: 8px;
+  border-inline-start: 3px solid transparent;
+}
+.shell.dark > .workspace[data-page="accounts"] .studio-row[data-current="true"] {
+  background: rgb(38 57 90 / .90);
+  border-inline-start-color: var(--accent);
+}
+.shell.dark > .workspace[data-page="accounts"] .studio-select {
+  border-radius: var(--radius-control-compact);
+}
+.shell.dark > .workspace[data-page="accounts"] .studio-row .studio-avatar {
+  color: var(--accent-text);
+  background: #2c4065;
+  border-radius: 50%;
+}
+.shell.dark > .workspace[data-page="accounts"] .studio-grid > .studio-inspector {
+  align-self: start;
+  padding: clamp(16px, 2vw, 26px);
+  background: linear-gradient(154deg, rgb(24 34 53 / .50), rgb(28 39 59 / .67));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+/* The portrait is brightest behind the identity header. */
+.shell.dark > .workspace[data-page="accounts"] .studio-grid .studio-identity small {
+  color: #dce6f8;
+}
+.shell.dark > .workspace[data-page="accounts"] .studio-detail-section {
+  border-block-start: 1px solid var(--border);
+  padding-top: var(--space-4);
+}
+.shell.dark > .workspace[data-page="accounts"] .studio-detail-section dl {
+  max-width: none;
+}
+.shell.dark > .workspace[data-page="accounts"] .quota-bar-fill.online {
+  background: var(--accent);
+}
+@media (max-width: 875px) {
+  .shell.dark > .workspace[data-page="accounts"] .studio-roster { padding: 0 0 12px; }
+  .shell.dark > .workspace[data-page="accounts"] .studio-grid { gap: 12px; }
+}
+@media (forced-colors: active) {
+  .shell.dark > .workspace[data-page="accounts"] .studio-row[data-current="true"] {
+    border-inline-start-color: Highlight;
+  }
+}

@@ -1,0 +1,15 @@
+import { createRoot } from 'react-dom/client'
+import { App } from './App'
+import { Gate } from './management'
+import './styles.css'
+import './theme.css'
+import './dashboard.css'
+import './visual.css'
+import './workspace-layout.css'
+import './workspace-motion.css'
+import './chapter-style.css'
+import './workbench-type.css'
+import './midnight-accounts.css'
+import './daylight-accounts.css'
+
+createRoot(document.getElementById('root')!).render(<Gate>{onLocked => <App onLocked={onLocked} />}</Gate>)

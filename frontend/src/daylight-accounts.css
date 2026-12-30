@@ -1,0 +1,51 @@
+/* Account-specific translucent controls and rows. */
+.shell:not(.dark) > .workspace[data-page="accounts"] .account-toolbar .search {
+  background: rgb(249 251 255 / .74);
+  border-color: var(--border);
+}
+.shell:not(.dark) > .workspace[data-page="accounts"] .studio-grid {
+  overflow: visible;
+  gap: 16px;
+  margin-top: 12px;
+}
+.shell:not(.dark) > .workspace[data-page="accounts"] .studio-roster {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.shell:not(.dark) > .workspace[data-page="accounts"] .studio-row {
+  background: rgb(255 255 255 / .55);
+  border-inline-start: 3px solid transparent;
+  border-radius: 8px;
+}
+.shell:not(.dark) > .workspace[data-page="accounts"] .studio-row[data-current="true"] {
+  background: rgb(224 235 253 / .86);
+  border-inline-start-color: var(--accent);
+}
+.shell:not(.dark) > .workspace[data-page="accounts"] .studio-select {
+  border-radius: var(--radius-control-compact);
+}
+.shell:not(.dark) > .workspace[data-page="accounts"] .studio-grid > .studio-inspector {
+  align-self: start;
+  padding: clamp(16px, 2vw, 26px);
+  background: linear-gradient(154deg, rgb(253 254 255 / .49), rgb(250 253 255 / .66));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.shell:not(.dark) > .workspace[data-page="accounts"] .studio-detail-section {
+  border-block-start: 1px solid var(--border);
+  padding-top: var(--space-4);
+}
+.shell:not(.dark) > .workspace[data-page="accounts"] .studio-detail-section dl {
+  max-width: none;
+}
+.shell:not(.dark) > .workspace[data-page="accounts"] .quota-bar-fill.online {
+  background: var(--accent);
+}
+@media (max-width: 875px) {
+  .shell:not(.dark) > .workspace[data-page="accounts"] .studio-roster { padding: 0 0 12px; }
+  .shell:not(.dark) > .workspace[data-page="accounts"] .studio-grid { gap: 12px; }
+}
+@media (forced-colors: active) {
+  .shell:not(.dark) > .workspace[data-page="accounts"] .studio-row[data-current="true"] { border-inline-start-color: Highlight; }
+}
