@@ -27,7 +27,8 @@
   font-size: 20px;
   font-weight: 750;
   line-height: 1.16;
-  letter-spacing: -.055em;
+  letter-spacing: -.01em;
+  word-spacing: .04em;
 }
 .shell .sidebar .brand small {
   font: 500 11px/1.48 var(--type-ui);
