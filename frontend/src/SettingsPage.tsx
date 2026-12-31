@@ -77,7 +77,7 @@ export function SettingsPage({ data, workspace, updates, setting, setSetting, se
           {release.digest ? <button className="button" disabled={updating}
             onClick={() => void installVersion(release.version)}>下载 v{release.version}，退出后安装</button> :
             <span>发布包缺少 SHA-256 校验值，无法自动安装。</span>}</>}
-        </> : <p>预览版暂未开放软件自动更新。</p>}
+        </> : <p>尚未配置软件自动更新来源。</p>}
       </section>
       <Modes mode={data.ui?.performanceMode ?? 'balanced'} busy={!!busy} change={performanceMode => void updateUi({ performanceMode })} />
       </div>

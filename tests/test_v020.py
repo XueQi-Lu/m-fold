@@ -17,9 +17,9 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(updates.release_info({"tag_name": "v0.1.0"})["newer"])
         self.assertFalse(updates.release_info({"tag_name": updates.VERSION})["newer"])
 
-    def test_preview_never_checks_upstream(self):
+    def test_unconfigured_feed_never_checks_upstream(self):
         with patch.object(updates, "REPO", None), patch.object(updates, "urlopen") as network:
-            with self.assertRaisesRegex(ValueError, "暂未开放软件自动更新"):
+            with self.assertRaisesRegex(ValueError, "尚未配置软件自动更新来源"):
                 updates.check()
             network.assert_not_called()
 

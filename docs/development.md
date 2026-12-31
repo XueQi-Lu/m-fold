@@ -15,7 +15,7 @@
 | [app_main.py](../app_main.py) | Windows 入口、单实例、WebView2 桥接与退出收尾 |
 | [backend/workspace.py](../backend/workspace.py) | 命令分派、窗口协调和服务编排 |
 | [backend/store.py](../backend/store.py) · [backend/backup.py](../backend/backup.py) | 配置校验、同步原子写入、迁移及备份 |
-| [backend/continuity.py](../backend/continuity.py) | 工作区选择、旧名升级、恢复检查点 |
+| [backend/continuity.py](../backend/continuity.py) | 工作区选择、恢复检查点与副本完整性校验 |
 | [backend/snapshot.py](../backend/snapshot.py) · [backend/runtime_files.py](../backend/runtime_files.py) | 配置快照、运行记录与状态增量 |
 | [frontend/src/workspaceSync.ts](../frontend/src/workspaceSync.ts) | 首次启动、断档修复、增量合并与旧响应过滤 |
 | [frontend/src/daylight-accounts.css](../frontend/src/daylight-accounts.css) · [frontend/src/midnight-accounts.css](../frontend/src/midnight-accounts.css) | 两套账号主页主题，各自加载本地资源 |
@@ -24,7 +24,7 @@
 
 ## 日常验证
 
-完成 [README 的依赖安装](../README.md#快速开始) 后，在仓库根目录运行：
+完成 [README 的依赖安装](../README.md#从源码运行) 后，在仓库根目录运行：
 
 ```powershell
 pnpm --dir frontend test
@@ -38,7 +38,9 @@ pnpm --dir frontend build
 
 ## 最近一次底层验收
 
-基线合并为 `b97f32a`。在 Linux 合成环境中，相关后端 32 项通过、2 项 Windows 专属测试跳过；前端 21 项通过，生产构建通过。五项模拟退出测试独立重复 20 轮全部通过。
+历史基线合并为 `b97f32a`：Linux 合成环境中相关后端 32 项通过、2 项 Windows 专属测试跳过，前端 21 项通过，生产构建通过；五项模拟退出测试独立重复 20 轮全部通过。
+
+**当前套件规模（1.0.0 首发，2026-12-31 于 Windows 本机全量复跑）**：后端 164 项全部通过，1 项跳过（`Mihomo` 未安装）；前端 24 项全部通过；`tsc --noEmit` 与 `vite build` 通过。下表是 `b97f32a` 基线的性能量测，不是当前套件规模。
 
 | 改动 | 结果与边界 |
 | --- | --- |

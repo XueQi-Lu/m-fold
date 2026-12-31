@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
 import { after, test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -377,4 +378,58 @@ test('system-routed accounts are not labeled as direct or pool accounts', () => 
   assert.equal(accountRouteLabel({ proxyId: null }), '直连')
   assert.equal(accountRouteLabel({ proxyId: 'missing' }), '绑定节点缺失')
   assert.equal(accountRouteLabel({ proxyId: 'p' }, 'Primary'), 'Primary')
+})
+
+test('shell keeps 2-character sidebar labels and an icon-only theme switch last in the footer', async () => {
+  const previous = { window: globalThis.window, document: globalThis.document, matchMedia: globalThis.matchMedia }
+  const media = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
+  globalThis.matchMedia = media
+  globalThis.window = {
+    matchMedia: media, setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout,
+    requestAnimationFrame: () => 0, addEventListener() {}, removeEventListener() {},
+  }
+  globalThis.document = {
+    documentElement: { classList: { toggle() {}, add() {}, remove() {} }, style: {} },
+    addEventListener() {}, removeEventListener() {}, querySelector: () => null,
+    hidden: false, activeElement: null,
+  }
+  let html
+  try {
+    const { App } = await vite.ssrLoadModule('/src/App.tsx')
+    html = renderToStaticMarkup(createElement(App, { onLocked() {} }))
+  } finally {
+    globalThis.window = previous.window
+    globalThis.document = previous.document
+    globalThis.matchMedia = previous.matchMedia
+  }
+
+  assert.match(html, /<span>M Fold<\/span>/, 'sidebar shows the product name')
+  const labels = [...html.matchAll(/<span class="nav-label">([^<]+)<\/span>/g)].map(match => match[1])
+  assert.deepEqual(labels, ['账号', '窗口', '额度', '项目', 'Skill', '线路', '通知', '设置'])
+  for (const label of labels.filter(text => /[\u4e00-\u9fa5]/.test(text))) {
+    assert.equal([...label].length, 2, `sidebar label ${label} stays two characters`)
+  }
+
+  const footer = html.slice(html.indexOf('class="sidebar-bottom"'))
+  assert.ok(footer.length > 0, 'sidebar footer renders')
+  const switchAt = footer.indexOf('class="theme-switch"')
+  assert.ok(switchAt > footer.indexOf('收起到托盘'), 'theme switch follows the tray button')
+  const tail = footer.slice(switchAt, footer.indexOf('</aside>'))
+  assert.ok(tail.endsWith('</button></div></div>'), 'theme switch is the last control in the footer')
+  const buttons = [...tail.matchAll(/<button type="button"[^>]*>([\s\S]*?)<\/button>/g)].map(match => match[1])
+  assert.equal(buttons.length, 3)
+  for (const inner of buttons) {
+    assert.match(inner, /^<svg[\s\S]*<\/svg>$/, 'theme button renders the icon only')
+    assert.doesNotMatch(inner, />[^<>]+</, 'theme button carries no text label')
+  }
+  for (const label of ['浅色主题', '深色主题', '跟随 Windows 系统主题']) {
+    assert.equal((tail.match(new RegExp(`aria-label="${label}"`, 'g')) ?? []).length, 1, label)
+  }
+
+  // 窄窗曾把图标藏掉只剩空按钮，图标式的主题开关不能再被样式隐藏。
+  const cssDir = new URL('../src/', import.meta.url)
+  for (const name of readdirSync(cssDir).filter(file => file.endsWith('.css'))) {
+    const source = readFileSync(new URL(name, cssDir), 'utf8')
+    assert.doesNotMatch(source, /\.theme-opt[^{]*\{[^}]*display:\s*none/, name)
+  }
 })

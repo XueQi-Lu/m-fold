@@ -36,7 +36,7 @@ def release_info(release):
 
 def check():
     if not REPO:
-        raise ValueError("预览版暂未开放软件自动更新，请从项目仓库获取新版。")
+        raise ValueError("尚未配置软件自动更新来源，请从项目仓库获取新版。")
     req = Request(f"https://api.github.com/repos/{REPO}/releases/latest",
                   headers={"User-Agent": f"M Fold/{VERSION}"})
     try:

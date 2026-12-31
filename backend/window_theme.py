@@ -12,7 +12,7 @@ _DWMWA_TEXT_COLOR = 36
 _DWMWCP_ROUND = 2
 _SWP_FRAMECHANGED_FLAGS = 0x0001 | 0x0002 | 0x0004 | 0x0010 | 0x0020
 # Caption, title text and frame border colours taken from the workbench palette.
-CHROME = {False: ("#f9fbff", "#17263e", "#d4deeb"), True: ("#111725", "#f1f4fa", "#35415a")}
+CHROME = {False: ("#f9fbff", "#17263e", "#d4deeb"), True: ("#111725", "#f5efe7", "#35415a")}
 
 
 def colorref(value: str) -> int:

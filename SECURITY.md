@@ -21,7 +21,7 @@ M Fold 是一款面向 Windows 本地的桌面工作台工具。本文件说明�
 2. **Skill 社区发现与导入**：通过 `api.github.com`、`github.com` 与 `codeload.github.com`（严格 HTTPS + 域名白名单校验，见 `backend/github_skills.py`）检索公开仓库或下载公开技能文件。本地 Skill 写入会校验标识与规范路径（见 `backend/skills.py`）。
 3. **额度同步**：手动同步或启用后台巡检时，会读取该账号在 Muse 中的额度，不会把额度记录发给开发者。
 
-当前预览没有配置软件在线更新来源。
+1.0.0 首发版尚未配置软件在线更新来源，程序不会自行联网检查版本。
 
 ## 安全问题反馈
 
