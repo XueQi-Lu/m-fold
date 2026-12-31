@@ -26,7 +26,16 @@ jobs:
         run: .venv/Scripts/python.exe -m unittest discover -s tests -v
       - name: Package and verify
         run: ./build-windows.ps1 -PackageOnly -Tag $env:GITHUB_REF_NAME
-      - name: Create draft release
+      - name: Create or update draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME --verify-tag --draft --title "M Fold $env:GITHUB_REF_NAME" --notes-file build/release-notes.md release/MFold-Windows.zip release/MFold-Windows.zip.sha256
+        run: |
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:GITHUB_REF_NAME release/MFold-Windows.zip release/MFold-Windows.zip.sha256 --clobber
+            if ($LASTEXITCODE) { throw 'Failed to replace the draft assets.' }
+            gh release edit $env:GITHUB_REF_NAME --notes-file build/release-notes.md
+          } else {
+            gh release create $env:GITHUB_REF_NAME --verify-tag --draft --title "M Fold $env:GITHUB_REF_NAME" --notes-file build/release-notes.md release/MFold-Windows.zip release/MFold-Windows.zip.sha256
+          }
+          if ($LASTEXITCODE) { throw 'Failed to publish the draft release entry.' }
