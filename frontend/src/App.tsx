@@ -457,18 +457,17 @@ export function App({ onLocked }: { onLocked: () => void }) {
           </button>
           <div className="theme-switch" role="group" aria-label="界面主题">
             {([
-              ['light', '浅色', Sun, '浅色主题'],
-              ['dark', '深色', Moon, '深色主题'],
-              ['system', '自动', Monitor, '跟随 Windows 系统主题'],
-            ] as const).map(([mode, label, Icon, tip]) => (
+              ['light', Sun, '浅色主题'],
+              ['dark', Moon, '深色主题'],
+              ['system', Monitor, '跟随 Windows 系统主题'],
+            ] as const).map(([mode, Icon, tip]) => (
               <button key={mode} type="button"
                 className={themePref === mode ? 'theme-opt active' : 'theme-opt'}
                 aria-pressed={themePref === mode}
                 aria-label={tip}
                 title={tip}
                 onClick={() => void updateUi({ theme: mode })}>
-                <Icon size={13} />
-                <span>{label}</span>
+                <Icon size={15} />
               </button>
             ))}
           </div>

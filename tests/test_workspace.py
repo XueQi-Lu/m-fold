@@ -28,7 +28,7 @@ from backend.clash import SharedMihomo, detect_core, mihomo_port, read_configura
 from backend.store import proxy_endpoint, read_json, seal, write_json
 from backend.workspace import Workspace
 from backend.windows_network import _physical_default_route, mihomo_network_config
-from backend.window_theme import apply_native_dark_titlebar, resolve_dark_mode
+from backend.window_theme import apply_native_dark_titlebar, colorref, resolve_dark_mode
 
 
 class HttpProxyFixture(socketserver.StreamRequestHandler):
@@ -1032,14 +1032,24 @@ class WorkspaceTests(unittest.TestCase):
             self.assertFalse(resolve_dark_mode("system"))
 
         self.assertFalse(apply_native_dark_titlebar(0, True))
+        attrs = []
+
+        def record(handle, attr, reference, size):
+            attrs.append(attr)
+            return 0 if attr == 19 else 1
+
         dwm_mock = Mock()
-        dwm_mock.DwmSetWindowAttribute.side_effect = [1, 0]
+        dwm_mock.DwmSetWindowAttribute.side_effect = record
         user32_mock = Mock()
         fake_windll = SimpleNamespace(dwmapi=dwm_mock, user32=user32_mock)
         with patch("backend.window_theme.windll", fake_windll):
             self.assertTrue(apply_native_dark_titlebar(12345, True))
-        self.assertEqual([call.args[1] for call in dwm_mock.DwmSetWindowAttribute.call_args_list], [20, 19])
+        self.assertEqual(attrs[:2], [20, 19])
+        # 标题栏、标题文字、边框与圆角只有在接受沉浸式深色标题栏之后才绘制。
+        self.assertEqual(attrs[2:], [35, 36, 34, 33])
         user32_mock.SetWindowPos.assert_called_once()
+        self.assertEqual(colorref("#f9fbff"), 0xFFFBF9)
+        self.assertEqual(colorref("#111725"), 0x251711)
 
     def test_quota_refresh_single_batch_cancel_and_preserves_review(self):
         with tempfile.TemporaryDirectory() as directory:
