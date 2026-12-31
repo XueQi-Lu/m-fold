@@ -67,7 +67,7 @@ export function SettingsPage({ data, workspace, updates, setting, setSetting, se
         <label><input type="checkbox" checked={!!data.compact} onChange={event => void updateUi({ compact: event.target.checked })} /> 紧凑布局</label>
         <small className="hint">Ctrl+K 命令面板 · Ctrl+反引号 返回上一个账号 · {data.launcherAvailable ? 'Ctrl+Alt+K 全局唤起' : '全局快捷键不可用，可从托盘唤起'}</small>
         <label><input type="checkbox" checked={!!data.ui?.autoQuota}
-          onChange={e => void updateUi({ autoQuota: e.target.checked })} /> 在账号工作台自动同步额度（每小时，跳过已打开的内嵌页面）</label>
+          onChange={e => void updateUi({ autoQuota: e.target.checked })} /> 在「账号」页自动同步额度（每小时，跳过已打开的内嵌页面）</label>
         {data.updatesAvailable ? <>
         <label><input type="checkbox" checked={!!data.ui?.autoUpdate}
           onChange={e => void updateUi({ autoUpdate: e.target.checked })} /> 启动时及每 24 小时检查软件更新</label>

@@ -36,7 +36,7 @@ class AccountService:
                 if other["id"] != account["id"] and self._expected_exit(workspace, other) == observed:
                     raise ValueError(
                         f"出口 IP {observed} 已登记给账号「{other['name']}」，已暂停开号。"
-                        "如需多账号共用出口，可在「IP 与代理池」开启「允许共用出口 IP」。"
+                        "如需多账号共用出口，可在「线路」开启「允许共用出口 IP」。"
                     )
         expected = self._expected_exit(workspace, account)
         if expected and expected != observed:

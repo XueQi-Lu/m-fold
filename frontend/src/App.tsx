@@ -29,14 +29,14 @@ import { RuntimeNotice, RuntimeOperations } from './RuntimeFeedback'
 import { ChapterArt, chapters } from './ChapterArt'
 
 const tabs = [
-  { id: 'accounts', label: '账号工作台' },
-  { id: 'windows', label: '窗口与性能' },
-  { id: 'quota', label: '额度中心' },
-  { id: 'projects', label: '项目空间' },
-  { id: 'skills', label: 'Skill 社区' },
-  { id: 'proxies', label: 'IP 与代理池' },
-  { id: 'inbox', label: '通知中心' },
-  { id: 'settings', label: '设置' },
+  { id: 'accounts', label: '账号', title: '账号工作台' },
+  { id: 'windows', label: '窗口', title: '窗口与性能' },
+  { id: 'quota', label: '额度', title: '额度中心' },
+  { id: 'projects', label: '项目', title: '项目空间' },
+  { id: 'skills', label: 'Skill', title: 'Skill 库' },
+  { id: 'proxies', label: '线路', title: '线路与代理池' },
+  { id: 'inbox', label: '通知', title: '通知中心' },
+  { id: 'settings', label: '设置', title: '设置' },
 ] as const
 
 export function App({ onLocked }: { onLocked: () => void }) {
@@ -153,7 +153,7 @@ export function App({ onLocked }: { onLocked: () => void }) {
   useEffect(() => { setClashExclude(data?.clash.exclude ?? '') }, [data?.clash.exclude])
   const chapter = tabs.findIndex(item => item.id === tab) + 1
   const chapterNumber = String(chapter).padStart(2, '0')
-  const title = tabs[chapter - 1]?.label
+  const title = tabs[chapter - 1]?.title
   const descriptions = {
     windows: '勾选多个账号后，默认在同一个窗口内分屏。',
     quota: '比较各账号的周额度、重置时间和最近 30 天的同步记录。',

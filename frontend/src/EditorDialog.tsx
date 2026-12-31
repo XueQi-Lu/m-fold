@@ -163,7 +163,7 @@ export function EditorDialog({ data, editor, workspace, model, groups }: Props) 
           disabled={!!busy || editor.account?.running || editor.account?.embedded}
           onClick={() => setSelectedProxy('__auto__')}>自动分配最快可用节点</button>}
         {!allowSharedExit && proxies.some(healthy) && !proxies.some(proxy => healthy(proxy) && canChooseProxy(proxy, editor.account)) &&
-          <p className="hint">当前独立出口已全部占用；若机场节点共用同一出口 IP，可在「IP 与代理池」开启「允许共用出口 IP」。</p>}
+          <p className="hint">当前独立出口已全部占用；若机场节点共用同一出口 IP，可在「线路」开启「允许共用出口 IP」。</p>}
         <label className="field">浏览器语言<select name="language" defaultValue={editor.account?.language ?? ''}>
           {Object.entries(languages).map(([code, label]) => <option value={code} key={code}>{label}</option>)}
         </select></label>

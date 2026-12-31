@@ -65,7 +65,7 @@ export function Projects({ data, commit, busy, run, use, selected, select }: Pro
       onChange={e => edit({ ...draft, notes: e.target.value })} /></label>
     {(['accounts', 'skills', 'files'] as const).map(key => <fieldset key={key}>
       <legend>{{ accounts: '关联账号', files: '常用文件', skills: '本地 Skill' }[key]}</legend>
-      {!data[key]?.length && <small>{key === 'accounts' ? '可稍后在工作台添加账号。' : '可稍后在 Skill 社区添加资源。'}</small>}
+      {!data[key]?.length && <small>{key === 'accounts' ? '可稍后在「账号」添加账号。' : '可稍后在「Skill」添加资源。'}</small>}
       <div className="desk-actions">{data[key]?.map(item => <label key={item.id}>
         <input type="checkbox" checked={draft[key].includes(item.id)} onChange={e => edit({ ...draft,
           [key]: e.target.checked ? [...draft[key], item.id] : draft[key].filter(id => id !== item.id) })} /> {item.name}

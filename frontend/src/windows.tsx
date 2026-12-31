@@ -158,7 +158,7 @@ export function Windows({ data, busy, run, change, draft, saveDraft }: { data: S
             onClick={()=>run('arrange',{restore:true})}><RotateCcw size={14}/>恢复上次窗口</button>}
         </div>
       </div>
-      {!data.accounts.length && <p className="hint">请先在工作台添加账号。</p>}
+      {!data.accounts.length && <p className="hint">请先在「账号」添加账号。</p>}
       {data.accounts.map(a=>{
         const index=ids.indexOf(a.id)
         const pinned=stats?.pinned.includes(a.id)

@@ -56,7 +56,7 @@ export function QuotaCenter({ accounts, fresh, busy, run, now, inspect }: {
           onClick={() => run('refreshAllQuotas', { ids: retryIds, mode: 'failed' })}>重试当前结果（{retryIds.length}）</button>
         <button type="button" className="button sm" onClick={() => filterFailed(false)}>查看全部</button>
       </div>}
-      {!shown.length && <p className="hint">{accounts.length ? failedOnly ? '当前范围没有同步异常的账号' : '未找到匹配账号' : '在账号工作台添加账号后即可同步额度。'}</p>}
+      {!shown.length && <p className="hint">{accounts.length ? failedOnly ? '当前范围没有同步异常的账号' : '未找到匹配账号' : '在「账号」添加账号后即可同步额度。'}</p>}
       <div className="rank-list">{shown.map(a => {
         const value = remaining(a)
         const reset = a.review?.quotaReset
