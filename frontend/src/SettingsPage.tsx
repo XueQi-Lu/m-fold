@@ -1,6 +1,6 @@
-import { APP_NAME } from './branding'
+import { APP_NAME, REPO_URL } from './branding'
 import { useEffect, useRef, useState } from 'react'
-import { Monitor } from 'lucide-react'
+import { ArrowUpRight, Monitor } from 'lucide-react'
 import { request } from './bridge'
 import { Maintenance } from './management'
 import { Modes } from './windows'
@@ -64,6 +64,12 @@ export function SettingsPage({ data, workspace, updates, setting, setSetting, se
       <div className="settings-subpage" hidden={setting !== '通用与更新'}>
       <section className="surface settings update-panel">
         <h2>{APP_NAME} · v{data.version}</h2>
+        <div className="about-meta">
+          <span className="hint">Windows 10 / 11 便携版 · 数据仅存本机 · MITNC-1.0 许可证</span>
+          <button type="button" className="button sm" onClick={() => void act('openCommunitySource', { url: REPO_URL }, '')}>
+            打开仓库 <ArrowUpRight size={14} />
+          </button>
+        </div>
         <label><input type="checkbox" checked={!!data.compact} onChange={event => void updateUi({ compact: event.target.checked })} /> 紧凑布局</label>
         <small className="hint">Ctrl+K 命令面板 · Ctrl+反引号 返回上一个账号 · {data.launcherAvailable ? 'Ctrl+Alt+K 全局唤起' : '全局快捷键不可用，可从托盘唤起'}</small>
         <label><input type="checkbox" checked={!!data.ui?.autoQuota}

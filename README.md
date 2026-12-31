@@ -6,9 +6,15 @@
 
 在 Windows 上切换多个 Muse 账号、查看额度和管理线路。
 
+[![版本](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/XueQi-Lu/m-fold/releases/latest)
+[![平台](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4)]()
+[![许可证](https://img.shields.io/badge/license-MITNC--1.0-lightgrey)](LICENSE)
+
 [使用与排障](docs/user-guide.md) · [开发与打包](docs/development.md) · [更新日志](CHANGELOG.md) · [安全与隐私](SECURITY.md) · [MITNC-1.0 许可证](LICENSE)
 
 </div>
+
+**M Fold** 是本地优先的 Windows 桌面工作台：多个 Muse 账号在独立 WebView2 环境里隔离运行，集中查看额度、管理代理线路、跨号接续对话上下文。账号、Cookie、代理和备份全部只保存在本机 `MFoldData/`，不上传第三方。
 
 Windows 10 / 11 便携版，解压后运行 `MFold.exe`。当前版本 **1.0.0**。
 
@@ -44,3 +50,9 @@ pnpm --dir frontend build
 - [使用与排障](docs/user-guide.md)：第一次设置、快捷键、备份与常见问题
 - [开发与打包](docs/development.md)：测试、Windows 打包与命名约定
 - [界面设计记录](docs/upgrade-workbench.md)：迭代历史
+
+## 关于
+
+- 版本：1.0.0，Windows 10 / 11 便携版，需 Edge WebView2 Runtime。
+- 许可证：[MITNC-1.0](LICENSE)，MIT 条款之外排除 Anthropic 及其关联方，不是 OSI 认可的开源许可证。
+- 源码与发布包见 [GitHub 仓库](https://github.com/XueQi-Lu/m-fold)。
