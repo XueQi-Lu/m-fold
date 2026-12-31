@@ -92,10 +92,10 @@
 
 ### 仓库维护
 
-- 仓库正式公开并添加 [MIT 许可证](LICENSE)（版权署名 `2026 hcy21i`）。
+- 仓库正式公开并添加 [MIT 许可证](../LICENSE)（版权署名 `2026 hcy21i`）。
 - 为 `README.md` 补充账号工作台与 Skill 社区界面预览截图，并更新 `SECURITY.md` 为公开开源仓库表述。
 - 重构并完善 `README.md`，新增架构说明、快捷键总览、项目目录结构与常见问题（FAQ）。
-- 新增 [CHANGELOG.md](CHANGELOG.md) 与 [SECURITY.md](SECURITY.md) 安全与隐私说明文档。
+- 新增 [CHANGELOG.md](../CHANGELOG.md) 与 [SECURITY.md](../SECURITY.md) 安全与隐私说明文档。
 - 补充 `.gitattributes`、`.editorconfig` 并强化 `.gitignore` 规则，隔离本地运行数据与构建产物。
 - 新增 GitHub Actions Windows CI 工作流（前端 TypeScript/Vite 构建 + 后端 52 项单元测试）及中文 Issue / PR 模板。
 

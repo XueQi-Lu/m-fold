@@ -41,6 +41,10 @@
 
 ### 发布
 
-- Windows 便携包 `MFold-Windows.zip`，附 SHA-256 校验文件，发布前解包验证。
+![M Fold 工作台](docs/screenshots/m-fold-light.webp)
+
+- 运行环境：Windows 10 / 11，需 Edge WebView2 Runtime；解压后运行 `MFold.exe`。
+- Windows 便携包 `MFold-Windows.zip`，附 SHA-256 校验文件，发布前解包验证；下载后可用 `certutil -hashfile MFold-Windows.zip SHA256` 核对校验值。
+- 第一次设置、快捷键与常见问题见[使用与排障](docs/user-guide.md)。
 - 许可证为 [MITNC-1.0](LICENSE)：MIT 条款之外排除 Anthropic 及其关联方，不是 OSI 认可的开源许可证。
 - 测试范围见[开发与验证](docs/development.md#最近一次底层验收)。
