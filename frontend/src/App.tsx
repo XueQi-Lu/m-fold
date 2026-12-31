@@ -448,6 +448,13 @@ export function App({ onLocked }: { onLocked: () => void }) {
         </nav>
         <div className="sidebar-bottom">
           <div className="local"><span className="local-dot" />Windows 本地工作区</div>
+          <button className="nav" disabled={!!busy || !!editor || quickOpen} onClick={() => setPrivacy(true)}>
+            <ShieldAlert size={17} />隐私概览</button>
+          {data?.hasPassword && <button className="nav" disabled={!!busy} onClick={lockDesk}>
+            <LockKeyhole size={17} />锁定工作台</button>}
+          <button className="nav" disabled={!data || !!busy} onClick={() => void act('hideToTray', {}, '')}>
+            <Monitor size={17} />收起到托盘
+          </button>
           <div className="theme-switch" role="group" aria-label="界面主题">
             {([
               ['light', '浅色', Sun, '浅色主题'],
@@ -465,13 +472,6 @@ export function App({ onLocked }: { onLocked: () => void }) {
               </button>
             ))}
           </div>
-          <button className="nav" disabled={!!busy || !!editor || quickOpen} onClick={() => setPrivacy(true)}>
-            <ShieldAlert size={17} />隐私概览</button>
-          {data?.hasPassword && <button className="nav" disabled={!!busy} onClick={lockDesk}>
-            <LockKeyhole size={17} />锁定工作台</button>}
-          <button className="nav" disabled={!data || !!busy} onClick={() => void act('hideToTray', {}, '')}>
-            <Monitor size={17} />收起到托盘
-          </button>
         </div>
       </aside>
 

@@ -18,6 +18,7 @@
 .shell :is(.sidebar .nav.active,.theme-switch,.launch-search) {
   border-color:transparent; box-shadow:none;
 }
+.shell .sidebar .theme-switch { border-top:1px solid var(--border); }
 .workspace {
   position: relative;
   isolation: isolate;

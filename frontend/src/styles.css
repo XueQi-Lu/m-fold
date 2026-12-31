@@ -112,15 +112,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .local { border-bottom: 1px solid var(--border); padding: 0 6px 12px; color: var(--quiet); font-size: 12px; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .local-dot { display: inline-block; background: var(--green); width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 0 3px var(--green-tint); }
 .theme-switch {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px;
-  border-radius: 10px; border: 1px solid var(--border); background: var(--surface-subtle); margin-bottom: 4px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px;
+  padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--border); border-radius: 0;
 }
 .theme-opt {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 26px; padding: 0 6px;
   border: 1px solid transparent; border-radius: var(--radius-control-compact); background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
 }
 .theme-opt:hover:not(:disabled) { color: var(--foreground); }
-.theme-opt.active { background: var(--surface); border-color: var(--border); color: var(--accent-text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.theme-opt.active { background: var(--surface-subtle); border-color: var(--border); color: var(--accent-text); }
 
 .workspace { padding: 32px 34px 36px; width: 100%; max-width: 1450px; min-width: 0; background: var(--canvas-glow); }
 .heading { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 24px; flex-wrap: wrap; }
